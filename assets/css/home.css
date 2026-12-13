@@ -1,0 +1,62 @@
+/* Home page sections: hero, collections, statement, journal. Colours and fonts come from the active style. */
+
+.ivs-hero, .ivs-collections, .ivs-statement, .ivs-journal {
+	--ivs-side: clamp(1.25rem, 5vw, 5rem);
+	--ivs-display: var(--wp--preset--font-family--display);
+	padding: clamp(3rem, 7vw, 7rem) var(--ivs-side);
+	margin: 0;
+}
+.ivs-hero figure, .ivs-tiles figure { margin: 0; }
+.ivs-hero img, .ivs-tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.ivs-kicker { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 1.25rem; }
+
+/* hero */
+.ivs-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; padding-top: clamp(2rem, 4vw, 4rem); }
+.ivs-hero > * { margin: 0; }
+.ivs-hero__title { font-family: var(--ivs-display); font-weight: 400; font-size: clamp(3rem, 7.2vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0 0 1.75rem; text-wrap: balance; }
+.ivs-hero__lead { max-width: 26rem; font-size: 1.0625rem; margin: 0 0 2rem; }
+.ivs-hero__media { position: relative; justify-self: end; width: min(100%, 34rem); padding: 0 0 3rem 3rem; }
+.ivs-hero__arch { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; }
+.ivs-hero__media .ivs-hero__detail { position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 0.75rem solid var(--wp--preset--color--base); }
+
+/* collections */
+.ivs-collections { background: var(--wp--preset--color--neutral); }
+.ivs-collections__title, .ivs-journal__heading { font-family: var(--ivs-display); font-weight: 400; font-size: clamp(2rem, 4vw, 3.5rem); text-align: center; margin: 0 0 clamp(2rem, 4vw, 4rem); }
+.ivs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 3rem); align-items: start; }
+.ivs-tiles > * { margin: 0; }
+.ivs-tile:nth-child(2) { margin-top: 5rem; }
+/* The whole tile is clickable through the title link. */
+.ivs-tile { position: relative; }
+.ivs-tile__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ivs-tile__image { aspect-ratio: 4 / 5; overflow: hidden; }
+.ivs-tile:nth-child(2) .ivs-tile__image { border-radius: 999px 999px 0 0; }
+.ivs-tile__image img { transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ivs-tile:hover .ivs-tile__image img { transform: scale(1.04); }
+.ivs-tile__title { display: flex; gap: 0.75rem; align-items: baseline; font-family: var(--ivs-display); font-weight: 400; font-size: 1.5rem; margin: 1rem 0 0; }
+.ivs-tile__title span { font-family: var(--wp--preset--font-family--body); font-size: 0.75rem; letter-spacing: 0.12em; }
+.ivs-tile__title a { text-decoration: none; color: inherit; }
+.ivs-tile__title a:hover, .ivs-tile__title a:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* statement: the style's text colour as the band, its background colour as the text */
+.ivs-statement { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); text-align: center; }
+.ivs-statement__text { font-family: var(--ivs-display); font-style: italic; font-size: clamp(1.75rem, 4.2vw, 3.75rem); line-height: 1.15; max-width: 24ch; margin: 0 auto 2rem; text-wrap: balance; }
+.ivs-statement .ivs-kicker { margin: 0; }
+
+/* journal */
+.ivs-journal__list .wp-block-post-template { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); list-style: none; margin: 0; padding: 0; counter-reset: ivs-note; }
+.ivs-journal__list .wp-block-post { margin: 0; border-top: 1px solid var(--wp--preset--color--line-strong); padding-top: 1.25rem; counter-increment: ivs-note; }
+.ivs-journal__list .wp-block-post::before { content: counter(ivs-note, decimal-leading-zero); display: block; font-family: var(--ivs-display); font-size: 2rem; margin-bottom: 1rem; }
+.ivs-journal__title { font-family: var(--ivs-display); font-weight: 400; font-size: 1.5rem; }
+.ivs-journal__title a { text-decoration: none; }
+
+@media (max-width: 781px) {
+	.ivs-hero { grid-template-columns: 1fr; }
+	.ivs-hero__media { justify-self: center; padding-left: 1.5rem; }
+	.ivs-tiles, .ivs-journal__list .wp-block-post-template { grid-template-columns: 1fr; }
+	.ivs-tile:nth-child(2) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ivs-tile__image img { transition: none; }
+}

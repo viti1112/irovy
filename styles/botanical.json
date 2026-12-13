@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Botanical",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "#F7F3EA"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "#1C2B22"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#1C2B22"
+				},
+				{
+					"slug": "secondary",
+					"name": "Accent",
+					"color": "#2F5D46"
+				},
+				{
+					"slug": "neutral",
+					"name": "Soft background",
+					"color": "#EEE8DA"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#FFFCF5"
+				},
+				{
+					"slug": "line",
+					"name": "Line",
+					"color": "#E0D9C8"
+				},
+				{
+					"slug": "line-strong",
+					"name": "Strong line",
+					"color": "#C6BDA6"
+				},
+				{
+					"slug": "muted",
+					"name": "Muted text",
+					"color": "#5F6B62"
+				},
+				{
+					"slug": "brass-light",
+					"name": "Text on dark",
+					"color": "#F7F3EA"
+				},
+				{
+					"slug": "footer-text",
+					"name": "Footer text",
+					"color": "#1C2B22"
+				}
+			]
+		}
+	},
+	"styles": {
+		"css": "body{--ivs-pill:999px;--ivs-photo-blend:multiply}",
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "500"
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "999px"
+				}
+			}
+		},
+		"blocks": {
+			"core/post-title": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "500"
+				}
+			}
+		}
+	}
+}

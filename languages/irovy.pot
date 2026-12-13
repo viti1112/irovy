@@ -1,0 +1,555 @@
+# Copyright (C) 2026 Snaachx
+# This file is distributed under the GNU General Public License v3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Irovy 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/src\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T21:40:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: irovy\n"
+
+#. Theme Name of the theme
+#: style.css
+#: functions.php:44
+msgid "Irovy"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A block theme for WooCommerce shops with an editorial home page, arched botanical artwork and six looks to choose from."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Snaachx"
+msgstr ""
+
+#: functions.php:45
+msgid "Sections for the Irovy storefront."
+msgstr ""
+
+#: inc/i18n.php:29
+msgid "Page not found"
+msgstr ""
+
+#: inc/i18n.php:30
+msgid "This page does not exist or has been moved. Try searching, or head back to the homepage."
+msgstr ""
+
+#: inc/i18n.php:31
+msgid "Back to homepage"
+msgstr ""
+
+#: inc/i18n.php:33
+msgid "Nothing found."
+msgstr ""
+
+#: inc/i18n.php:34
+msgid "Articles"
+msgstr ""
+
+#: inc/i18n.php:35
+msgid "No articles yet."
+msgstr ""
+
+#: inc/i18n.php:36
+msgid "Last updated"
+msgstr ""
+
+#: inc/i18n.php:37
+msgctxt "footer heading"
+msgid "Menu"
+msgstr ""
+
+#: inc/i18n.php:38
+msgctxt "footer heading"
+msgid "Categories"
+msgstr ""
+
+#: inc/i18n.php:39
+msgctxt "footer heading"
+msgid "Contact"
+msgstr ""
+
+#: inc/i18n.php:56
+msgid "Theme text"
+msgstr ""
+
+#: inc/i18n.php:79
+msgid "Search"
+msgstr ""
+
+#: inc/i18n.php:80
+msgid "Search…"
+msgstr ""
+
+#: inc/i18n.php:81
+msgid "Search products or brands"
+msgstr ""
+
+#: inc/i18n.php:111
+msgid "Category:"
+msgid_plural "Categories:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/i18n.php:113
+msgid "Tag:"
+msgid_plural "Tags:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/i18n.php:139
+msgid "Your cart is currently empty!"
+msgstr ""
+
+#: patterns/announcement-bar.php
+msgctxt "Pattern title"
+msgid "Announcement bar"
+msgstr ""
+
+#: patterns/announcement-bar.php
+msgctxt "Pattern description"
+msgid "One line of text for a sale or a delivery note. Insert it into the header."
+msgstr ""
+
+#: patterns/announcement-bar.php:12
+msgctxt "announcement bar"
+msgid "Free delivery on orders over 50."
+msgstr ""
+
+#: patterns/blog-intro.php
+msgctxt "Pattern title"
+msgid "Blog heading"
+msgstr ""
+
+#: patterns/blog-intro.php
+msgctxt "Pattern description"
+msgid "H1 and introduction of the blog index, taken from the page set as \"Posts page\"."
+msgstr ""
+
+#: patterns/blog-intro.php:11
+msgid "Journal"
+msgstr ""
+
+#: patterns/blog-intro.php:16
+msgctxt "blog eyebrow"
+msgid "Journal"
+msgstr ""
+
+#: patterns/catalog-toolbar.php
+msgctxt "Pattern title"
+msgid "Catalog toolbar"
+msgstr ""
+
+#: patterns/footer-contacts.php
+msgctxt "Pattern title"
+msgid "Footer contacts"
+msgstr ""
+
+#: patterns/footer-contacts.php
+msgctxt "Pattern description"
+msgid "Sample contacts for the footer. Replace them with your own."
+msgstr ""
+
+#: patterns/footer-copyright.php
+msgctxt "Pattern title"
+msgid "Footer copyright"
+msgstr ""
+
+#: patterns/footer-copyright.php
+msgctxt "Pattern description"
+msgid "Copyright line with the current year and the site name, plus links to the shop's policy pages"
+msgstr ""
+
+#. translators: 1: current year, 2: site name.
+#: patterns/footer-copyright.php:26
+#, php-format
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: patterns/footer-copyright.php:36
+msgid "Shop policies"
+msgstr ""
+
+#: patterns/home-collections.php
+msgctxt "Pattern title"
+msgid "Home collections"
+msgstr ""
+
+#: patterns/home-collections.php
+msgctxt "Pattern description"
+msgid "Three staggered picture tiles with numbered captions."
+msgstr ""
+
+#: patterns/home-collections.php:13
+msgctxt "home collections heading"
+msgid "Three ways in"
+msgstr ""
+
+#: patterns/home-collections.php:21
+msgctxt "home collection name"
+msgid "For the table"
+msgstr ""
+
+#: patterns/home-collections.php:29
+msgctxt "home collection name"
+msgid "For the shelf"
+msgstr ""
+
+#: patterns/home-collections.php:37
+msgctxt "home collection name"
+msgid "For giving"
+msgstr ""
+
+#: patterns/home-hero.php
+msgctxt "Pattern title"
+msgid "Home hero"
+msgstr ""
+
+#: patterns/home-hero.php
+msgctxt "Pattern description"
+msgid "Large headline beside an arched picture with a small overlapping detail."
+msgstr ""
+
+#: patterns/home-hero.php:14
+msgctxt "home hero kicker"
+msgid "Collection 01"
+msgstr ""
+
+#: patterns/home-hero.php:17
+msgctxt "home hero headline"
+msgid "Things that grow on you"
+msgstr ""
+
+#: patterns/home-hero.php:20
+msgctxt "home hero text"
+msgid "Small runs, honest materials, made to be used every day."
+msgstr ""
+
+#: patterns/home-hero.php:24
+msgctxt "home hero button"
+msgid "Explore the shop"
+msgstr ""
+
+#: patterns/home-journal.php
+msgctxt "Pattern title"
+msgid "Home journal"
+msgstr ""
+
+#: patterns/home-journal.php
+msgctxt "Pattern description"
+msgid "The three newest articles as a simple numbered list."
+msgstr ""
+
+#: patterns/home-journal.php:12
+msgctxt "home journal heading"
+msgid "Notes from the journal"
+msgstr ""
+
+#: patterns/home-layout.php
+msgctxt "Pattern title"
+msgid "Home page sections"
+msgstr ""
+
+#: patterns/home-statement.php
+msgctxt "Pattern title"
+msgid "Home statement"
+msgstr ""
+
+#: patterns/home-statement.php
+msgctxt "Pattern description"
+msgid "One large sentence on a dark band."
+msgstr ""
+
+#: patterns/home-statement.php:11
+msgctxt "home statement"
+msgid "We would rather make one good thing slowly than ten in a hurry."
+msgstr ""
+
+#: patterns/home-statement.php:14
+msgctxt "home statement source"
+msgid "From the workshop"
+msgstr ""
+
+#: patterns/post-card.php
+msgctxt "Pattern title"
+msgid "Article card"
+msgstr ""
+
+#: patterns/post-card.php
+msgctxt "Pattern description"
+msgid "One article in a list: image, category, title (H2), excerpt and date. Used inside the blog, archive and author templates."
+msgstr ""
+
+#: patterns/section-new-arrivals.php
+msgctxt "Pattern title"
+msgid "New arrivals"
+msgstr ""
+
+#: patterns/section-new-arrivals.php
+msgctxt "Pattern description"
+msgid "Newest WooCommerce products: image on warm tile, brand, title, price, add to cart."
+msgstr ""
+
+#: patterns/section-new-arrivals.php:18
+msgctxt "new arrivals heading"
+msgid "New arrivals"
+msgstr ""
+
+#: patterns/section-new-arrivals.php:23
+msgctxt "link to all new products"
+msgid "View all →"
+msgstr ""
+
+#: patterns/tool-author-card-wide.php
+msgctxt "Pattern title"
+msgid "Author card"
+msgstr ""
+
+#: patterns/tool-breadcrumbs-wide.php
+#: patterns/tool-breadcrumbs.php
+msgctxt "Pattern title"
+msgid "Breadcrumbs"
+msgstr ""
+
+#: patterns/tool-mobile-menu.php
+msgctxt "Pattern title"
+msgid "Phone menu"
+msgstr ""
+
+#: patterns/tool-post-meta.php
+msgctxt "Pattern title"
+msgid "Post details"
+msgstr ""
+
+#: patterns/tool-product-categories.php
+msgctxt "Pattern title"
+msgid "Category list"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Soft background"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Line"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Strong line"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Muted text"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Text on dark"
+msgstr ""
+
+#: theme.json
+#: styles/botanical.json
+#: styles/midnight.json
+#: styles/sage.json
+#: styles/sand.json
+#: styles/soft.json
+msgctxt "Color name"
+msgid "Footer text"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "EB Garamond"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XS (nav, 10px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "S (footer, 11px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "M (body, 12px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "L (subhead, 20px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XL (headline, 34px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XXL (headline, 34px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Policy page"
+msgstr ""
+
+#: styles/botanical.json
+msgctxt "Style variation name"
+msgid "Botanical"
+msgstr ""
+
+#: styles/midnight.json
+msgctxt "Style variation name"
+msgid "Midnight"
+msgstr ""
+
+#: styles/sage.json
+msgctxt "Style variation name"
+msgid "Sage"
+msgstr ""
+
+#: styles/sand.json
+msgctxt "Style variation name"
+msgid "Sand"
+msgstr ""
+
+#: styles/soft.json
+msgctxt "Style variation name"
+msgid "Soft"
+msgstr ""

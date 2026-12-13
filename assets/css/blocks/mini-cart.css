@@ -1,0 +1,14 @@
+/* Round cart button (woocommerce/mini-cart) */
+.ivs-mini-cart .wc-block-mini-cart__button {
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--wp--preset--color--line-strong);
+	border-radius: var(--ivs-pill);
+	background: var(--wp--preset--color--surface);
+	color: var(--ivs-ink);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+.ivs-mini-cart .wc-block-mini-cart__button:hover { border-color: var(--ivs-ink); }

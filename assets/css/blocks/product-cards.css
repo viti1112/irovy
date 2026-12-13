@@ -1,0 +1,146 @@
+/* Product cards (woocommerce/product-collection) */
+/* A real grid: the number of cards in a row is exactly the "columns" of the block (5 for new arrivals),
+   the space between them is ours. WooCommerce's own flex widths left no room for the fifth card. */
+.wp-block-woocommerce-product-collection .wc-block-product-template {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.75rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.wp-block-woocommerce-product-collection .wc-block-product-template > li {
+	/* !important: WooCommerce gives list items a percentage width for its own flex layout; inside
+	   our grid that would be a percentage of one column and the card would shrink to a sliver. */
+	width: 100% !important;
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+}
+@media (min-width: 600px) {
+	.wp-block-woocommerce-product-collection .wc-block-product-template { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-1 { grid-template-columns: minmax(0, 1fr); }
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-5,
+	.wp-block-woocommerce-product-collection .wc-block-product-template.columns-6 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.ivs-card { height: 100%; }
+/* Every picture box has the same shape (3:4) whatever the size of the file: the box keeps the ratio,
+   the picture fills it with a margin and is never cropped or stretched. */
+.ivs-card-image,
+.wp-block-woocommerce-product-collection .wc-block-components-product-image {
+	position: relative;
+	flex: none; /* inside the card (a flex column) the box must not shrink below its 3:4 height */
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	margin: 0;
+	padding: 0;
+	background: var(--wp--preset--color--neutral);
+	border-radius: var(--ivs-card-radius);
+}
+.wp-block-woocommerce-product-collection .wc-block-components-product-image > a,
+.wp-block-woocommerce-product-collection .wc-block-components-product-image > img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 1.375rem;
+}
+.wp-block-woocommerce-product-collection .wc-block-components-product-image img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	aspect-ratio: auto !important; /* the block puts an inline aspect-ratio on the picture */
+	object-fit: contain !important;
+	mix-blend-mode: var(--ivs-photo-blend, multiply); /* dark styles switch it off */
+	transition: transform .35s ease;
+}
+.wp-block-woocommerce-product-collection .wc-block-components-product-image > a img { padding: 0; }
+.ivs-card:hover .wc-block-components-product-image img { transform: scale(1.04); }
+
+.ivs-card-body { flex: 1; }
+.ivs-brand-label,
+.ivs-brand-label a {
+	margin: 0;
+	font-size: .75rem;
+	font-weight: 500;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--ivs-accent);
+	text-decoration: none;
+}
+.ivs-card-title { margin: 0; min-height: 3.5rem; line-height: 1.15; }
+.ivs-card-title a { text-decoration: none; }
+.ivs-card-title a:hover { color: var(--ivs-accent); }
+.ivs-card .wc-block-components-product-price { margin-bottom: .75rem; }
+
+.ivs-buy { margin-top: auto; width: 100%; }
+/* WooCommerce sets "border-style: none" with the selector
+   .wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button,
+   so these selectors are one class stronger to win over it. */
+.ivs-card .wp-block-button.ivs-buy .wc-block-components-product-button__button {
+	width: 100%;
+	min-height: 44px;
+	border: 1px solid var(--ivs-ink);
+	border-radius: var(--ivs-pill);
+	background: transparent;
+	color: var(--ivs-ink);
+	font-size: .875rem;
+	font-weight: 500;
+	transition: background-color .15s ease, color .15s ease;
+}
+.ivs-card .wp-block-button.ivs-buy .wc-block-components-product-button__button:hover,
+.ivs-card .wp-block-button.ivs-buy .wc-block-components-product-button__button:focus-visible {
+	/* also stronger than the theme.json button hover */
+	background-color: var(--ivs-ink);
+	border-color: var(--ivs-ink);
+	color: var(--wp--preset--color--base);
+}
+
+/* "Related products" on the product page: the same space between the cards as in the catalog,
+   and the same space between the picture, name, price and button. */
+.wp-block-woocommerce-related-products .wc-block-product-template,
+.single-product .wp-block-woocommerce-product-collection .wc-block-product-template {
+	gap: 2.5rem 1.75rem;
+}
+.wp-block-woocommerce-related-products .wc-block-product-template > li,
+.single-product .wp-block-woocommerce-product-collection .wc-block-product-template > li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+.wp-block-woocommerce-related-products .wc-block-product-template > li .wc-block-components-product-button,
+.single-product .wp-block-woocommerce-product-collection .wc-block-product-template > li .wc-block-components-product-button {
+	margin-top: auto;
+	padding-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ivs-card .wc-block-components-product-image img,
+	.ivs-buy .wp-block-button__link { transition: none; }
+	.ivs-card:hover .wc-block-components-product-image img { transform: none; }
+}
+
+/* Related products buttons look like the catalog's: full width, thin black frame, black on hover. */
+.single-product .wp-block-woocommerce-product-collection .wp-block-button.wc-block-components-product-button { width: 100%; }
+.single-product .wp-block-woocommerce-product-collection .wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button {
+	width: 100%;
+	min-height: 44px;
+	border: 1px solid var(--ivs-ink);
+	background: transparent;
+	color: var(--ivs-ink);
+}
+.single-product .wp-block-woocommerce-product-collection .wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button:hover {
+	background: var(--ivs-ink);
+	color: var(--wp--preset--color--base);
+}

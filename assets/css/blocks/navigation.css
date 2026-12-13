@@ -1,0 +1,70 @@
+/* Desktop menu (core/navigation): small capitals, animated underline, two-column dropdown card. */
+
+.ivs-nav .wp-block-navigation__container { gap: 0; }
+
+.ivs-nav .wp-block-navigation-item__content {
+	position: relative;
+	padding: 0 1rem;
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 46px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: opacity 0.15s ease;
+}
+.ivs-nav .wp-block-navigation-item__content:hover { opacity: 0.6; }
+.ivs-nav .current-menu-item > .wp-block-navigation-item__content { text-decoration: underline; text-underline-offset: 0.5em; }
+.ivs-nav .wp-block-navigation-item__content:focus-visible {
+	outline: 2px solid var(--wp--preset--color--secondary);
+	outline-offset: 2px;
+}
+/* The arrow belongs to the word before it: a small gap on the left, the full item gap on the right. */
+.ivs-nav .has-child > .wp-block-navigation-item__content { padding-right: 0.25rem; }
+.ivs-nav .has-child > .wp-block-navigation__submenu-icon { margin: 0 1rem 0 0; }
+
+/* ---------- dropdown ---------- */
+.ivs-header .ivs-nav .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2rem;
+	margin-top: 0;
+	padding: 1rem 1.5rem;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 0;
+	/* white card with black text; the selector is stronger than Frost's dropdown colours */
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: none;
+}
+/* An invisible bridge over the gap above the dropdown: the mouse stays "inside" the menu item
+   on its way down, so the dropdown does not close before a category can be clicked. */
+.ivs-nav .wp-block-navigation__submenu-container::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 100%;
+	left: 0;
+	height: calc(var(--ivs-dropdown-gap, 0.5rem) + 2px);
+}
+.ivs-nav .wp-block-navigation-item.has-child:hover > .wp-block-navigation__submenu-container,
+.ivs-nav .wp-block-navigation-item.has-child:focus-within > .wp-block-navigation__submenu-container {
+	width: max-content;
+	min-width: 26rem;
+	max-width: 36rem;
+}
+.ivs-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.5rem 0;
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: normal;
+}
+.ivs-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ivs-nav .wp-block-navigation-item__content,
+	.ivs-nav .wp-block-navigation-item__content::after { transition: none; }
+}

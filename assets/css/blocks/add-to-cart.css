@@ -1,0 +1,44 @@
+/* Add to cart form on product pages (woocommerce/add-to-cart-form).
+   Gift card fields (the PW Gift Cards plugin): recipient e-mail, sender name and message,
+   styled like the theme's other form fields. The plugin shows the box once an amount is chosen. */
+
+.wp-block-add-to-cart-form #pwgc-purchase-container {
+	display: grid;
+	gap: 1rem;
+	margin-block: 1.5rem;
+}
+.wp-block-add-to-cart-form #pwgc-purchase-container .pwgc-field-container {
+	display: grid;
+	gap: 0.375rem;
+	margin: 0;
+}
+.wp-block-add-to-cart-form #pwgc-purchase-container .pwgc-label {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--wp--preset--color--contrast);
+}
+.wp-block-add-to-cart-form #pwgc-purchase-container .pwgc-input-text,
+.wp-block-add-to-cart-form #pwgc-purchase-container textarea {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 3rem;
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--wp--preset--color--line-strong);
+	border-radius: 0.75rem;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-size: 1rem;
+}
+.wp-block-add-to-cart-form #pwgc-purchase-container textarea { min-height: 6.5rem; resize: vertical; }
+.wp-block-add-to-cart-form #pwgc-purchase-container .pwgc-input-text:focus,
+.wp-block-add-to-cart-form #pwgc-purchase-container textarea:focus {
+	border-color: var(--ivs-accent);
+	outline: 2px solid var(--ivs-accent);
+	outline-offset: 1px;
+}
+.wp-block-add-to-cart-form #pwgc-purchase-container .pwgc-subtitle {
+	font-size: 0.8125rem;
+	color: var(--wp--preset--color--muted);
+}

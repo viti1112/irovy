@@ -1,0 +1,249 @@
+/* Irovy — base styles that every page needs (tokens, header, footer, section heads).
+   Block-specific styles live in assets/css/blocks/ and blocks/(block name)/style.css and load only
+   on pages that use those blocks. */
+
+:root {
+	--ivs-accent: var(--wp--preset--color--secondary);
+	--ivs-black: var(--wp--preset--color--contrast);
+	--ivs-ink: var(--ivs-black); /* buttons and their borders */
+	--ivs-card-radius: 0;
+	--ivs-pill: 0;
+	--ivs-gutter: 1.5rem; /* 24px side margin */
+}
+
+/* Skip the heavy default reset from Frost on form fields */
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---------- header ---------- */
+/* Two rows like the reference: logo in the middle with the tools on the right, then the category menu.
+   Desktop: 64px + 46px. Colours: white background, black text. */
+.ivs-header {
+	/* Above page content (the product gallery zoom button has z-index 99 and used to draw over the
+	   open menu), below the WordPress admin bar (99999) and the phone menu and filter drawer (100000). */
+	position: relative;
+	z-index: 1000;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.ivs-header .ivs-header__row {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	min-height: 64px;
+	padding-inline: var(--ivs-gutter);
+	max-width: none;
+}
+/* Logo picture in the middle, a link to the home page. */
+.ivs-header .ivs-header__brand,
+.ivs-header .ivs-header__row > .wp-block-site-logo {
+	grid-column: 2;
+	justify-self: center;
+	margin: 0;
+	line-height: 0;
+}
+.ivs-header .ivs-header__brand a,
+.ivs-header .wp-block-site-logo a { display: block; }
+.ivs-header .ivs-header__brand img,
+.ivs-header .ivs-logo,
+.ivs-header .wp-block-site-logo img,
+.ivs-header img.custom-logo {
+	width: auto !important; /* the block writes its own width; the height decides here */
+	height: 64px !important;
+	max-width: 100%;
+	object-fit: contain;
+}
+/* Readable by screen readers and search engines, not seen. */
+.ivs-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.ivs-header .ivs-header__logo {
+	grid-column: 2;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.75rem;
+	font-weight: 440;
+	line-height: 1.1;
+	letter-spacing: normal; /* the same look when the logo is the H1 on the home page */
+	white-space: nowrap;
+	text-align: center;
+}
+.ivs-header__logo a { text-decoration: none; color: inherit; }
+.ivs-header .ivs-header__tools { grid-column: 3; justify-self: end; flex-wrap: nowrap; gap: 1.5rem; }
+.ivs-header .ivs-nav { justify-content: center; min-height: 46px; margin-block: 0; padding-inline: var(--ivs-gutter); }
+.ivs-header .ivs-header__row { margin-block: 0; }
+
+/* Search: a thin underlined field instead of a pill. */
+.ivs-header .ivs-search { flex: 0 1 13rem; min-width: 9rem; }
+.ivs-header .ivs-search .wp-block-search__inside-wrapper {
+	height: 32px;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	background: transparent;
+}
+.ivs-header .ivs-search .wp-block-search__input,
+.ivs-header .ivs-search .wp-block-search__button { color: var(--wp--preset--color--contrast); }
+.ivs-header .ivs-search .wp-block-search__input::placeholder { color: var(--wp--preset--color--muted); opacity: 1; }
+
+/* Account and cart: plain 20px icons, no frame. */
+.ivs-header .ivs-account .wc-block-customer-account__account-icon,
+.ivs-header .ivs-account svg,
+.ivs-header .ivs-mini-cart .wc-block-mini-cart__icon { width: 20px; height: 20px; }
+.ivs-header .ivs-mini-cart .wc-block-mini-cart__button {
+	width: auto;
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+}
+.ivs-header .ivs-mini-cart .wc-block-mini-cart__button:hover { border-color: transparent; opacity: 0.6; }
+/* Item count bubble: black with a white number. WooCommerce sets its colours inline from a script. */
+.ivs-header .ivs-mini-cart .wc-block-mini-cart__badge {
+	background-color: var(--ivs-black) !important;
+	color: var(--wp--preset--color--base) !important;
+	font-size: 0.625rem;
+	font-weight: 700;
+}
+
+@media (max-width: 781px) {
+	.ivs-header .ivs-header__row { display: flex; min-height: 3.75rem; padding-inline: 1rem; gap: 0.25rem; }
+	.ivs-header__logo { order: 2; flex: 1; font-size: 1.5rem; }
+	.ivs-header .ivs-header__brand,
+	.ivs-header .ivs-header__row > .wp-block-site-logo { order: 2; flex: 1; display: flex; justify-content: center; }
+	.ivs-header .ivs-header__brand img,
+	.ivs-header .ivs-logo,
+	.ivs-header .wp-block-site-logo img,
+	.ivs-header img.custom-logo { height: 48px !important; }
+	/* One icon on the left, two on the right: the extra space keeps the logo exactly in the middle. */
+	.ivs-header .ivs-mm__burger { margin-right: 2rem; }
+	.ivs-header__tools { order: 4; gap: 0.5rem; }
+	.ivs-header .ivs-nav,
+	.ivs-header .ivs-search { display: none; }
+	.ivs-header .ivs-mm__burger,
+	.ivs-header .ivs-mm__search-btn { color: var(--wp--preset--color--contrast); }
+}
+
+/* Announcement bar under the menu: black strip, white text. It disappears by itself after its last day. */
+.ivs-header .ivs-promo {
+	margin: 0;
+	padding: 0.625rem var(--ivs-gutter);
+	background: var(--ivs-black);
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 18px;
+	text-align: center;
+}
+.ivs-header .ivs-promo p { margin: 0; }
+
+/* ---------- section heads ---------- */
+.ivs-section-head h2 { margin: 0; }
+/* The short accent line under section headings is a purely decorative element: hidden. It stays in
+   the saved page content of existing pages, so it is switched off here and not only in the patterns. */
+.ivs-rule { display: none; }
+.ivs-seeall { margin: 0; font-weight: 500; }
+.ivs-seeall a { text-decoration: none; padding: .625rem 0; display: inline-block; }
+.ivs-seeall a:hover { color: var(--ivs-accent); }
+
+/* ---------- footer ---------- */
+/* White, black text, a thin line on top; three columns on a 24px margin; 11px links like the reference. */
+.ivs-footer {
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding: 3rem var(--ivs-gutter) 1.5rem;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 18px;
+}
+/* The footer itself has the 24px side margin. Blocks marked "full width" inside it would pull
+   themselves out again with a negative margin (root padding aware alignments): switch that off. */
+.ivs-footer > * {
+	margin-inline: 0 !important;
+	max-width: none !important;
+	padding-inline: 0 !important;
+}
+/* Columns: a label with its links in a vertical list; three columns on a wide screen, one on a phone. */
+.ivs-footer__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2rem var(--ivs-gutter);
+}
+@media (max-width: 781px) {
+	.ivs-footer__grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ivs-footer__col > * + * { margin-top: 0; }
+/* The three headings start on one line (WordPress adds a top gap to the second and third column). */
+.ivs-footer .ivs-footer__grid > * { margin-block: 0; }
+.ivs-eyebrow {
+	margin: 0 0 1rem;
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 500;
+	letter-spacing: normal;
+	line-height: 18px;
+	text-transform: uppercase;
+}
+.ivs-footer__contacts { margin: 0; padding: 0; list-style: none; }
+.ivs-footer__contacts li { margin: 0; padding: 0.25rem 0; }
+.ivs-footer a { color: inherit; text-decoration: none; }
+.ivs-footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ivs-footer .wp-block-navigation,
+.ivs-footer .wp-block-navigation-item__content {
+	font-size: inherit;
+	font-weight: 400;
+	letter-spacing: normal;
+	text-transform: none;
+}
+.ivs-footer .wp-block-navigation-item__content { padding: 0; line-height: 18px; }
+.ivs-footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--wp--preset--color--line); }
+
+/* ---------- misc ---------- */
+.ivs-post-card .wp-block-post-title a { text-decoration: none; }
+
+@media (max-width: 781px) {
+	.ivs-search { width: 100%; }
+}
+
+/* The footer menu is a flat list of links: no dropdown, no arrow. */
+.ivs-footer .wp-block-navigation .wp-block-navigation-item .wp-block-navigation__submenu-container,
+.ivs-footer .wp-block-navigation .wp-block-navigation__submenu-icon {
+	display: none !important; /* the parent theme's dropdown rules are stronger */
+}
+/* Footer links always have the footer's own colour (the parent theme paints dropdown items white). */
+.ivs-footer .wp-block-navigation-item__content,
+.ivs-footer .ivs-link-list a { color: inherit !important; background: transparent; }
+
+/* Footer: policy links next to the copyright */
+.ivs-footer-legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: var(--wp--preset--font-size--small); }
+.ivs-footer-legal a { display: inline-block; padding-block: 0.25rem; color: inherit; text-decoration: none; }
+.ivs-footer-legal a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Logo uploaded by the owner. */
+.ivs-header__brand img { display: block; width: auto; max-height: 64px; }
+
+/* With a logo the store name is only for screen readers and search engines. */
+.ivs-header .ivs-header__row:has(.wp-block-site-logo) .ivs-header__logo {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Without the companion plugin: no empty footer column, and phones keep the menu and search. */
+.ivs-footer__col:has(> .ivs-eyebrow:only-child) { display: none; }
+@media (max-width: 781px) {
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-header__row { flex-wrap: wrap; justify-content: center; row-gap: 0.5rem; padding-block: 0.75rem; }
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-header__row > .wp-block-site-logo,
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-header__row:not(:has(.wp-block-site-logo)) .ivs-header__logo { flex: 1 0 100%; text-align: center; }
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-header__tools { flex: 1 0 100%; gap: 1rem; }
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-search { display: block; flex: 1; }
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-nav { display: flex; column-gap: 0; min-height: 40px; }
+	.ivs-header:not(:has(.ivs-mm__burger)) .ivs-nav .wp-block-navigation-item__content { padding-inline: 0.5rem; }
+}

@@ -1,0 +1,78 @@
+/* ---------- Pagination (shop, archives, search) ----------
+   Flat buttons with a thin border; hover only changes the colours. */
+.wp-block-query-pagination,
+.woocommerce-pagination .page-numbers {
+	--ivs-pager-edge: var(--wp--preset--color--line);
+}
+.wp-block-query-pagination {
+	gap: 0.625rem;
+	margin-top: var(--wp--preset--spacing--60);
+	/* Room under the buttons so the raised edge never touches the footer. */
+	padding-bottom: var(--wp--preset--spacing--70);
+	align-items: center;
+}
+.wp-block-query-pagination .wp-block-query-pagination-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+}
+.wp-block-query-pagination .page-numbers,
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
+	box-sizing: border-box;
+	border: 1px solid var(--ivs-pager-edge);
+	border-radius: 0.5rem;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wp-block-query-pagination a.page-numbers:hover,
+.wp-block-query-pagination-next:hover,
+.wp-block-query-pagination-previous:hover {
+	background: var(--wp--preset--color--neutral);
+	border-color: var(--wp--preset--color--line-strong);
+}
+.wp-block-query-pagination .page-numbers.current {
+	background: var(--ivs-black);
+	border-color: var(--ivs-black);
+	color: var(--wp--preset--color--base);
+}
+.wp-block-query-pagination .page-numbers.dots {
+	min-width: auto;
+	padding-inline: 0.25rem;
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+}
+.wp-block-query-pagination .page-numbers:focus-visible,
+.wp-block-query-pagination-next:focus-visible,
+.wp-block-query-pagination-previous:focus-visible {
+	outline: 2px solid var(--wp--preset--color--secondary);
+	outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-query-pagination .page-numbers,
+	.wp-block-query-pagination-next,
+	.wp-block-query-pagination-previous {
+		transition: none;
+	}
+	.wp-block-query-pagination a.page-numbers:hover,
+	.wp-block-query-pagination-next:hover,
+	.wp-block-query-pagination-previous:hover,
+	.wp-block-query-pagination a.page-numbers:active,
+	.wp-block-query-pagination-next:active,
+	.wp-block-query-pagination-previous:active {
+		transform: none;
+	}
+}
